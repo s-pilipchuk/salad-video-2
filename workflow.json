@@ -1,0 +1,13 @@
+{
+  "6": { "inputs": { "text": "a calm lake at sunrise", "clip": ["38", 0] }, "class_type": "CLIPTextEncode" },
+  "7": { "inputs": { "text": "low quality, worst quality", "clip": ["38", 0] }, "class_type": "CLIPTextEncode" },
+  "38": { "inputs": { "clip_name": "t5xxl_fp16.safetensors", "type": "ltxv", "device": "default" }, "class_type": "CLIPLoader" },
+  "44": { "inputs": { "ckpt_name": "ltx-video-2b-v0.9.1.safetensors" }, "class_type": "CheckpointLoaderSimple" },
+  "69": { "inputs": { "frame_rate": 24, "positive": ["6", 0], "negative": ["7", 0] }, "class_type": "LTXVConditioning" },
+  "70": { "inputs": { "width": 512, "height": 320, "length": 17, "batch_size": 1 }, "class_type": "EmptyLTXVLatentVideo" },
+  "71": { "inputs": { "steps": 10, "max_shift": 2.05, "base_shift": 0.95, "stretch": true, "terminal": 0.1, "latent": ["70", 0] }, "class_type": "LTXVScheduler" },
+  "72": { "inputs": { "add_noise": true, "noise_seed": 42, "cfg": 3.0, "model": ["44", 0], "positive": ["69", 0], "negative": ["69", 1], "sampler": ["73", 0], "sigmas": ["71", 0], "latent_image": ["70", 0] }, "class_type": "SamplerCustom" },
+  "73": { "inputs": { "sampler_name": "euler" }, "class_type": "KSamplerSelect" },
+  "77": { "inputs": { "tile_size": 512, "overlap": 64, "temporal_size": 64, "temporal_overlap": 16, "samples": ["72", 0], "vae": ["44", 2] }, "class_type": "VAEDecodeTiled" },
+  "78": { "inputs": { "frame_rate": 24, "loop_count": 0, "filename_prefix": "warmup", "format": "video/h264-mp4", "pix_fmt": "yuv420p", "crf": 23, "save_metadata": false, "pingpong": false, "save_output": true, "images": ["77", 0] }, "class_type": "VHS_VideoCombine" }
+}
