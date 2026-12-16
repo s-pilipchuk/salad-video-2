@@ -5,5 +5,5 @@ models:
       local_path: /opt/ComfyUI/models/checkpoints/flux1-dev-fp8.safetensors
 
     # NSFW LoRA
-    - url: https://huggingface.co/Heartsync/Flux-NSFW-uncensored/resolve/main/lora.safetensors
-      local_path: /opt/ComfyUI/models/loras/flux-nsfw-uncensored.safetensors
+    - url: https://huggingface.co/lustlyai/Flux_Lustly.ai_Uncensored_nsfw_v1/resolve/main/flux_lustly-ai_v1.safetensors
+      local_path: /opt/ComfyUI/models/loras/flux-lustly-nsfw.safetensors
