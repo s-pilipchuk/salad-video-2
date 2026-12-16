@@ -1,11 +1,9 @@
 models:
   before_start:
-    # Recommended for 24 GB VRAM – single-file FP8 version
+    # Base model (FP8 – best for 24 GB)
     - url: https://huggingface.co/Comfy-Org/flux1-dev/resolve/main/flux1-dev-fp8.safetensors
       local_path: /opt/ComfyUI/models/checkpoints/flux1-dev-fp8.safetensors
 
-    # Optional higher quality text encoder (uncomment if you want better prompt adherence)
-    # - url: https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp16.safetensors
-    #   local_path: /opt/ComfyUI/models/text_encoders/t5xxl_fp16.safetensors
-    # - url: https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors
-    #   local_path: /opt/ComfyUI/models/text_encoders/clip_l.safetensors
+    # NSFW LoRA
+    - url: https://huggingface.co/Heartsync/Flux-NSFW-uncensored/resolve/main/lora.safetensors
+      local_path: /opt/ComfyUI/models/loras/flux-nsfw-uncensored.safetensors
