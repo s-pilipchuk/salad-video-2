@@ -1,9 +1,6 @@
 FROM ghcr.io/saladtechnologies/comfyui-api:comfy0.7.0-api1.16.1-torch2.8.0-cuda12.8-runtime
 LABEL org.opencontainers.image.source=https://github.com/s-pilipchuk/salad-video-2
 
-COPY manifest.yaml .
-ENV MANIFEST=manifest.yaml
-
 RUN apt-get update && \
     apt-get install -y --no-install-recommends libgl1 libgl1-mesa-glx libglib2.0-0 && \
     rm -rf /var/lib/apt/lists/*
@@ -15,6 +12,9 @@ RUN git clone --depth 1 https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite 
 
 # Safety check: fail the build if PyTorch, OpenCV or ffmpeg can't load.
 RUN python -c "import torch, cv2, imageio_ffmpeg; print('torch', torch.__version__, 'cuda', torch.version.cuda, 'cv2', cv2.__version__)"
+
+COPY manifest.yaml .
+ENV MANIFEST=manifest.yaml
 
 COPY workflow.json .
 ENV WARMUP_PROMPT_FILE=workflow.json
